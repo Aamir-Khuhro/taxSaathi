@@ -30,8 +30,7 @@ module.exports = function home(ctx) {
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <span class="label-mono">${esc(S.TAGLINE)}</span>
-          <h1>Clear prices. <mark>Same rules</mark> for everyone.</h1>
+          <h1><span class="label-mono h1-kicker">Tax consultant in Pakistan</span>Clear prices. <mark>Same rules</mark> for everyone.</h1>
           <p class="lead">TaxSaathi is a tax consultant in Pakistan for individuals, partnerships and companies: tax registration, income tax return filing, FBR notice replies and stamp duty. You see how your price is worked out before you pay.</p>
           <p class="credential"><a href="/about/">Led by ${esc(S.OWNER)}, ${esc(S.CREDENTIALS)}</a></p>
         </div>
@@ -59,7 +58,7 @@ module.exports = function home(ctx) {
     <div class="wrap">
       <div class="sec-head">
         <div class="num"><b>01</b>Services</div>
-        <div><h2>Tax registration, returns, notices and stamp duty.</h2><p>Five kinds of help, one way of pricing. Every service shows its tiers, what's included and what isn't.</p></div>
+        <div><h2>Tax registration, returns, notices and stamp duty.</h2><p>Six kinds of help, one way of pricing. Every service shows its tiers, what's included and what isn't.</p></div>
         <a class="link-arrow" href="/services/">All services</a>
       </div>
       <div class="index">${C.indexHTML()}</div>

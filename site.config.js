@@ -49,6 +49,11 @@ module.exports = {
   TAX_ON_FEE: null,
   WHATSAPP_MESSAGE_LIMIT: 1500,
 
+  // Search engines. Paste the code from Google Search Console ("HTML tag" method,
+  // the content="..." value only) and Bing Webmaster Tools. Empty = no tag.
+  GOOGLE_SITE_VERIFICATION: "",
+  BING_SITE_VERIFICATION: "",
+
   // Switches
   SHOW_TESTIMONIALS: false,     // CR-22: component kept, switched off
   SHOW_STAMP_CALCULATOR: true,  // own page and main-menu tab: /stamp-duty-calculator/

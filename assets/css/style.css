@@ -151,6 +151,7 @@ p { margin: 0 0 1em; }
 @media (min-width: 900px) { .hero .wrap { padding-top: 88px; } }
 .hero .label-mono { color: var(--on-green); }
 .hero h1 { color: #fff; max-width: 13ch; margin-bottom: 28px; }
+.hero h1 .h1-kicker { display: block; max-width: none; margin-bottom: 18px; font-size: .78rem; letter-spacing: .08em; line-height: 1.4; font-weight: 500; }
 .hero h1 mark { background: none; color: var(--gold); }
 .hero .lead { color: var(--on-green); }
 .hero .credential { margin: -8px 0 32px; font-weight: 700; }

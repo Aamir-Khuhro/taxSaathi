@@ -151,5 +151,6 @@ for (const p of pages.filter((p) => p.out.endsWith(".html"))) {
 const nDraft = DRAFTS ? articles.filter((a) => a.draft === true).length : 0;
 console.log(`Built ${pages.length} files into dist/ (${C.services.length} services, ${articles.length} articles${nDraft ? `, including ${nDraft} drafts` : ""}).`);
 if (!articles.length) console.log("Note: no published Knowledge articles. CR-35 needs at least three before launch (set draft: false).");
+if (S.SITE_URL.includes(".example")) console.log("Note: SITE_URL in site.config.js is still the placeholder " + S.SITE_URL + ". Set it to the live domain before launch, or Google will ignore the canonical links and sitemap.");
 if (warnings.length) { console.log(`\n${warnings.length} check warning(s):\n  ` + warnings.join("\n  ")); }
 if (process.argv.includes("--strict") && warnings.length) process.exit(1);

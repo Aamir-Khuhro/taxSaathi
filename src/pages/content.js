@@ -301,8 +301,29 @@ module.exports = function content(ctx) {
   if (S.SHOW_STAMP_CALCULATOR) {
     const P = SEO.pages.stampCalc;
     const sindh = svc("stamp-duty-challan-sindh");
+    // Read the calculator's own rate data, so the table on the page always matches it.
+    const sb = {}; sb.window = sb;
+    require("vm").runInNewContext(fs.readFileSync(nodePath.join(root, "assets/js/stamp-duty.js"), "utf8"), sb);
+    const SDD = sb.TS.stampDuty.sindh;
+    const pick = ["conveyance", "gift-family", "gift-other", "lease-rent", "agr-sale", "agr-vehicle", "poa-sale-free", "poa-other", "mortgage-poss", "mortgage", "bank-loan", "partnership", "affidavit", "contract"]
+      .map((id) => SDD.instruments.find((i) => i.id === id)).filter(Boolean);
+    const regText = (i) => !i.reg ? "—" : i.reg.fixed != null ? money(i.reg.fixed) : i.reg.pct ? `${i.reg.pct * 100}% of consideration` : "By band";
+    const rateRows = pick.map((i) => `<tr><td>${esc(i.name)}</td><td class="mono">${esc(i.art)}</td><td>${esc(i.note)}</td><td>${esc(regText(i))}</td></tr>`).join("");
+    const calcFaq = [
+      ["How is stamp duty on property calculated in Sindh?", "For a sale deed (conveyance), stamp duty is 2% of the property's value in the valuation table (DC rate) or the value declared in the deed, whichever is higher. Built-up property is valued from the DC rate per square yard, the covered area and the number of floors and basements. Agricultural land is valued per acre for its deh."],
+      ["What is the stamp duty on a gift of property to family in Sindh?", "A gift between spouses, parents, children, grandparents, grandchildren, brothers or sisters carries one-fifth of the conveyance duty, which is 0.4% of the higher of the valuation-table value and the declared value. A gift to anyone else carries the full 2%."],
+      ["How much stamp duty is charged on a rent agreement in Sindh?", "A rent-based lease or rent agreement carries 1.5% of the total rent for the whole period of the lease, including any advance rent. If the agreement is registered, registration duty is charged on top."],
+      ["What is registration duty and is it the same as stamp duty?", "No. Stamp duty is paid on the document through e-stamping. Registration duty is a separate charge paid when the document is registered at the sub-registrar. For a sale deed it is 1% of the amount of consideration. The calculator shows both."],
+      ["Is this stamp duty calculator exact?", STAMP_DISCLAIMER + " We confirm the exact duty before preparing your challan."]
+    ];
+    const calcLD = [
+      { "@type": "WebApplication", name: "Sindh stamp duty calculator", url: L.abs("/stamp-duty-calculator/"), applicationCategory: "FinanceApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript",
+        description: P.desc, inLanguage: "en-PK", isAccessibleForFree: true, offers: { "@type": "Offer", price: 0, priceCurrency: "PKR" }, provider: { "@id": L.abs("/#org") } },
+      { "@type": "FAQPage", mainEntity: calcFaq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }
+    ];
     out.push({ out: "stamp-duty-calculator/index.html", html: L.page({
       path: "/stamp-duty-calculator/", title: P.title, desc: P.desc, crumbs: [["/stamp-duty-calculator/", "Stamp duty calculator"]],
+      ld: calcLD,
       h1: "Sindh stamp duty calculator", lead: "Free to use. Pick your document, enter its value and see the approximate stamp duty, and registration duty where it applies.",
       scripts: ["/assets/js/stamp-duty.js", "/assets/js/stamp-calc.js"],
       body: `<section class="section" style="padding-top:40px">
@@ -317,6 +338,29 @@ module.exports = function content(ctx) {
         <div class="qp-result" style="border-top:0" id="sd-out" aria-live="polite" data-service="${C.path(sindh)}" data-fee="${money(C.fromPrice(sindh))}"></div></div></aside>
     </div>
     <p class="tool-next">Want it done for you? See <a href="${C.path(sindh)}">Sindh stamp duty challan preparation</a> and <a href="${C.path(svc("stamp-duty-assessment"))}">stamp duty assessment and advice</a>.</p>
+  </div>
+</section>
+<section class="section section--white">
+  <div class="wrap">
+    <h2>Stamp duty rates in Sindh for common documents</h2>
+    <p class="muted" style="max-width:70ch">Stamp duty in Sindh is charged under the First Schedule to the Stamp Act 1899. These are the rates the calculator uses for the documents people ask about most. Registration duty applies only if the document is registered at the sub-registrar.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Document</th><th scope="col">Article</th><th scope="col">Stamp duty</th><th scope="col">Registration duty</th></tr></thead>
+      <tbody>${rateRows}</tbody>
+    </table></div>
+    <h2 style="margin-top:48px">How property is valued for stamp duty in Sindh</h2>
+    <div style="max-width:70ch">
+      <p>Duty on property documents is charged on the higher of the valuation-table (DC) value and the value written in the document. The valuation-table value is worked out like this:</p>
+      <ul>
+        <li><strong>Open plot:</strong> DC rate per square yard × land area.</li>
+        <li><strong>Residential house or flat:</strong> DC rate × covered area, plus 25% of that for each floor above the ground floor and for each basement.</li>
+        <li><strong>Commercial shop or office:</strong> DC rate × covered area for the ground floor and again for each floor above it. Basements are charged either at a fixed rate per square yard of basement area or at the DC rate × covered area for each basement, depending on the district and land category.</li>
+        <li><strong>Industrial:</strong> DC land rate × land area in square yards, plus the structure rate × covered area in square feet.</li>
+        <li><strong>Agricultural land:</strong> the valuation-table rate per acre for the deh × the area in acres. The rate depends on the district, taluka, deh, land type, survey status and mode of irrigation.</li>
+      </ul>
+    </div>
+    <h2 style="margin-top:48px">Stamp duty questions</h2>
+    <div class="faq">${calcFaq.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${esc(a)}</div></details>`).join("")}</div>
   </div>
 </section>`
     }) });

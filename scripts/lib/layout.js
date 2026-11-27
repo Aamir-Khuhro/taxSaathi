@@ -25,8 +25,18 @@ module.exports = function makeLayout(S, PARTS) {
     address: { "@type": "PostalAddress", streetAddress: S.ADDRESS_PARTS.street, addressLocality: S.ADDRESS_PARTS.city, addressRegion: S.ADDRESS_PARTS.region, addressCountry: S.ADDRESS_PARTS.country },
     openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: S.HOURS_SCHEMA.days, opens: S.HOURS_SCHEMA.opens, closes: S.HOURS_SCHEMA.closes }],
     sameAs: [S.SOCIAL.instagram, S.SOCIAL.facebook, S.SOCIAL.linkedin],
-    priceRange: "PKR"
+    priceRange: "PKR",
+    alternateName: S.BRAND_URDU, slogan: S.TAGLINE,
+    description: "Tax consultant in Pakistan: NTN and business registration, income tax returns, sales tax, FBR, SRB and PRA notice replies, and stamp duty in Sindh and Punjab, with published prices.",
+    hasMap: S.MAP_LINK, currenciesAccepted: "PKR",
+    areaServed: [{ "@type": "State", name: "Sindh" }, { "@type": "State", name: "Punjab" }, { "@type": "Country", name: "Pakistan" }],
+    founder: { "@type": "Person", name: S.OWNER, jobTitle: "Founder", hasCredential: S.CREDENTIALS },
+    knowsAbout: ["Income tax", "NTN registration", "Sales tax", "SRB", "PRA", "FBR notices", "SECP company registration", "EOBI", "Stamp duty", "Sindh stamp duty", "Punjab stamp duty"]
   };
+  // WebSite data (home page): the site name Google shows in results.
+  const website = { "@type": "WebSite", "@id": abs("/#website"), url: abs("/"), name: S.BRAND, alternateName: [S.BRAND_URDU, "Tax Saathi"], inLanguage: "en-PK", publisher: { "@id": abs("/#org") } };
+  const verify = [S.GOOGLE_SITE_VERIFICATION && `<meta name="google-site-verification" content="${esc(S.GOOGLE_SITE_VERIFICATION)}">`,
+    S.BING_SITE_VERIFICATION && `<meta name="msvalidate.01" content="${esc(S.BING_SITE_VERIFICATION)}">`].filter(Boolean).join("\n");
 
   function crumbsHTML(crumbs) {
     if (!crumbs || !crumbs.length) return "";
@@ -96,7 +106,7 @@ module.exports = function makeLayout(S, PARTS) {
   function page(o) {
     const title = o.rawTitle ? o.title : `${o.title} | ${S.BRAND}`;
     const url = abs(o.path);
-    const ld = [org, ...(o.crumbs && o.crumbs.length ? [crumbsLD(o.crumbs)] : []), ...(o.ld || [])];
+    const ld = [org, ...(o.path === "/" ? [website] : []), ...(o.crumbs && o.crumbs.length ? [crumbsLD(o.crumbs)] : []), ...(o.ld || [])];
     return `<!doctype html>
 <html lang="en">
 <head>
@@ -104,13 +114,17 @@ module.exports = function makeLayout(S, PARTS) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(o.desc)}">
-${o.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
+${o.noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="${url}">`}
+${verify}
 <meta property="og:type" content="${o.ogType || "website"}">
 <meta property="og:site_name" content="${S.BRAND}">
+<meta property="og:locale" content="en_PK">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(o.desc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${abs("/assets/img/og.png")}">
+<meta property="og:image:alt" content="${S.BRAND}: ${esc(S.TAGLINE)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(o.desc)}">

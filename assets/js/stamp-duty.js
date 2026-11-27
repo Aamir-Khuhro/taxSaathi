@@ -168,7 +168,7 @@ TS.dcValue = function (p) {
 // Returns { duty, base, art } where base is the amount the rate was applied to.
 TS.stampCalc = function (ins, v) {
   const val = Math.max(0, Number(v.value) || 0);
-  const up = (x) => Math.ceil(x - 1e-9);
+  const up = (x) => Math.max(0, Math.ceil(x - 1e-9));
   switch (ins.kind) {
     case "fixed": return { duty: ins.amount, base: null };
     case "pct": return { duty: val ? Math.max(ins.min || 0, up(val * ins.rate)) : 0, base: val };
