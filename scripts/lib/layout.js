@@ -42,10 +42,6 @@ module.exports = function makeLayout(S, PARTS) {
     const navLinks = NAV.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join("");
     const orderMsg = "Hello TaxSaathi, I would like to place an order.";
     return `<a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><div class="wrap">
-  <div class="tb-left">${esc(S.HOURS)}</div>
-  <div class="tb-right"><a href="tel:${S.PHONE_TEL}">${esc(S.PHONE)}</a><span class="tb-sep" aria-hidden="true">·</span><a href="mailto:${S.EMAIL}">${esc(S.EMAIL)}</a>${socials("tb-social")}</div>
-</div></div>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/" aria-label="${S.BRAND} home">${LOGO}
