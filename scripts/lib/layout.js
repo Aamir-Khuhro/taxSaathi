@@ -3,12 +3,12 @@
  * HTML itself (CR-168) and no layout shift while scripts load (CR-143). */
 const { esc, ICONS, LOGO, jsonld } = require("./util");
 
-const NAV = [
-  ["/services/", "Services"], ["/price-list/", "Price List"], ["/how-it-works/", "How It Works"],
-  ["/tools/", "Free Tools"], ["/knowledge/", "Knowledge"], ["/about/", "About"], ["/faq/", "FAQ"], ["/contact/", "Contact"]
-];
-
 module.exports = function makeLayout(S, PARTS) {
+  const NAV = [
+    ["/services/", "Services"], ["/price-list/", "Price List"], ["/how-it-works/", "How It Works"],
+    ...(S.SHOW_STAMP_CALCULATOR ? [["/stamp-duty-calculator/", "Stamp Duty Calculator"]] : []),
+    ["/tools/", "Free Tools"], ["/knowledge/", "Knowledge"], ["/about/", "About"], ["/faq/", "FAQ"], ["/contact/", "Contact"]
+  ];
   const abs = (p) => S.SITE_URL + p;
   const wa = (msg) => S.WHATSAPP_LINK + (msg ? "?text=" + encodeURIComponent(msg) : "");
   const ext = 'target="_blank" rel="noopener noreferrer"';
@@ -79,7 +79,7 @@ module.exports = function makeLayout(S, PARTS) {
       <div><h2 class="foot-h">Services</h2><ul>${PARTS.map((p) => `<li><a href="/services/#part-${p.key}">${p.key}. ${esc(p.name)}</a></li>`).join("")}<li><a href="/services/">All services</a></li></ul></div>
       <div><h2 class="foot-h">${S.BRAND}</h2><ul>
         <li><a href="/price-list/">Price list</a></li><li><a href="/how-it-works/">How it works</a></li>
-        <li><a href="/tools/">Free tools</a></li><li><a href="/knowledge/">Knowledge centre</a></li>
+        ${S.SHOW_STAMP_CALCULATOR ? '<li><a href="/stamp-duty-calculator/">Stamp duty calculator</a></li>' : ""}<li><a href="/tools/">Free tools</a></li><li><a href="/knowledge/">Knowledge centre</a></li>
         <li><a href="/about/">About</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact</a></li></ul></div>
       <div><h2 class="foot-h">Contact</h2><ul>
         <li><a href="tel:${S.PHONE_TEL}">${esc(S.PHONE)}</a></li>

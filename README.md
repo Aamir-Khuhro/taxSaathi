@@ -20,7 +20,7 @@ npm run check      # build and fail if any title, description or wording check f
 | `content/knowledge/*.md` | Knowledge articles, one Markdown file each. See `_template.md`. |
 | `assets/js/quote.js` | Quote panel: price engine, quote number, WhatsApp order, copy, email and print. |
 | `assets/js/site.js` | Menu, search, filters, tabs, contact form → WhatsApp. |
-| `assets/js/stamp-duty*.js` | Sindh stamp duty calculator, published only when `SHOW_STAMP_CALCULATOR` is true. |
+| `assets/js/stamp-duty*.js` | Sindh stamp duty calculator at `/stamp-duty-calculator/` (own main-menu tab), published while `SHOW_STAMP_CALCULATOR` is true. Rates follow the First Schedule to the Stamp Act 1899. |
 | `future/portal/` | Old login and online-order pages, kept for later and not built. |
 
 ## Adding a Knowledge article

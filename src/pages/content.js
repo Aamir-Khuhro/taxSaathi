@@ -1,4 +1,4 @@
-const { stepsHTML, PAYMENT, DISCLAIMER } = require("./shared");
+const { stepsHTML, PAYMENT, DISCLAIMER, STAMP_DISCLAIMER } = require("./shared");
 const fs = require("fs");
 const nodePath = require("path");
 
@@ -257,18 +257,14 @@ module.exports = function content(ctx) {
     const P = SEO.pages.tools;
     const auths = ["All", ...new Set(TS.deadlines.map((d) => d.auth))];
     const when = (d) => d.when === "Every month" ? `By the ${d.day}th of every month` : d.when === "Quarterly" ? `By the ${d.day}th after each quarter` : `${d.day} ${d.when}`;
-    const calc = S.SHOW_STAMP_CALCULATOR;
-    const sindh = svc("stamp-duty-challan-sindh");
     out.push({ out: "tools/index.html", html: L.page({
       path: "/tools/", title: P.title, desc: P.desc, crumbs: [["/tools/", "Free tools"]],
       h1: "Free tax tools", lead: "Free to use. Plan your tax deadlines and gather the right documents before you start.",
-      scripts: calc ? ["/assets/js/stamp-duty.js", "/assets/js/stamp-calc.js"] : [],
       body: `<section class="section" style="padding-top:40px">
   <div class="wrap">
     <div class="tabs no-print" role="tablist" aria-label="Tools">
       <button class="tab" role="tab" id="tab-cal" aria-selected="true" aria-controls="panel-cal" data-tab="cal">Deadline calendar</button>
       <button class="tab" role="tab" id="tab-chk" aria-selected="false" aria-controls="panel-chk" data-tab="chk">Documents to provide</button>
-      ${calc ? '<button class="tab" role="tab" id="tab-calc" aria-selected="false" aria-controls="panel-calc" data-tab="calc">Stamp duty calculator</button>' : ""}
     </div>
 
     <div data-panel="cal" id="panel-cal" role="tabpanel" aria-labelledby="tab-cal">
@@ -296,17 +292,31 @@ module.exports = function content(ctx) {
         <p class="small muted print-only">${DISCLAIMER}</p>
       </div>`).join("")}
     </div>
+  </div>
+</section>`
+    }) });
+  }
 
-    ${calc ? `<div data-panel="calc" id="panel-calc" role="tabpanel" aria-labelledby="tab-calc" class="hidden">
-      <div class="svc-layout" style="gap:32px">
-        <div><div class="panel"><h2 class="h-small">Sindh stamp duty calculator</h2>
-          <div class="field"><label for="sd-ins">Type of document</label><select id="sd-ins"></select></div>
-          <div id="sd-inputs"></div></div>
-          <p class="small muted" style="margin-top:14px" id="sd-src"></p></div>
-        <aside><div class="quote-panel"><div class="qp-head"><h2>Indicative duty</h2><p>Sindh</p></div>
-          <div class="qp-result" style="border-top:0" id="sd-out" aria-live="polite" data-service="${C.path(sindh)}" data-fee="${money(C.fromPrice(sindh))}"></div></div></aside>
-      </div>
-    </div>` : ""}
+  /* ---------- Stamp duty calculator (own page, own tab in the main menu) ---------- */
+  if (S.SHOW_STAMP_CALCULATOR) {
+    const P = SEO.pages.stampCalc;
+    const sindh = svc("stamp-duty-challan-sindh");
+    out.push({ out: "stamp-duty-calculator/index.html", html: L.page({
+      path: "/stamp-duty-calculator/", title: P.title, desc: P.desc, crumbs: [["/stamp-duty-calculator/", "Stamp duty calculator"]],
+      h1: "Sindh stamp duty calculator", lead: "Free to use. Pick your document, enter its value and see the approximate stamp duty, and registration duty where it applies.",
+      scripts: ["/assets/js/stamp-duty.js", "/assets/js/stamp-calc.js"],
+      body: `<section class="section" style="padding-top:40px">
+  <div class="wrap">
+    <div class="notice" style="margin-bottom:24px"><span aria-hidden="true">⚠</span><span><strong>Disclaimer.</strong> ${esc(STAMP_DISCLAIMER)}</span></div>
+    <div class="svc-layout" style="gap:32px">
+      <div><div class="panel"><h2 class="h-small">Your document</h2>
+        <div class="field"><label for="sd-ins">Type of document</label><select id="sd-ins"></select></div>
+        <div id="sd-inputs"><noscript><p class="small muted">The calculator needs JavaScript. Message us on WhatsApp and we work out the duty for you.</p></noscript></div></div>
+        <p class="small muted" style="margin-top:14px">Exemptions and the correct valuation-table rate for your property can change the figure. We confirm the exact duty before preparing your challan.</p></div>
+      <aside><div class="quote-panel"><div class="qp-head"><h2>Approximate duty</h2><p>Sindh</p></div>
+        <div class="qp-result" style="border-top:0" id="sd-out" aria-live="polite" data-service="${C.path(sindh)}" data-fee="${money(C.fromPrice(sindh))}"></div></div></aside>
+    </div>
+    <p class="tool-next">Want it done for you? See <a href="${C.path(sindh)}">Sindh stamp duty challan preparation</a> and <a href="${C.path(svc("stamp-duty-assessment"))}">stamp duty assessment and advice</a>.</p>
   </div>
 </section>`
     }) });

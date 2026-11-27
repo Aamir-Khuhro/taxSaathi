@@ -28,8 +28,9 @@ TS.parts = [
   { key: "A", slug: "registration", name: "Registrations", blurb: "NTN, business, company, sales tax and EOBI registrations with FBR, SECP, SRB, PRA and EOBI.", icon: "id" },
   { key: "B", slug: "returns", name: "Tax returns", blurb: "Annual returns for individuals, AOPs and every kind of company, nil returns, wealth statements and monthly sales tax.", icon: "doc" },
   { key: "C", slug: "litigation", name: "Notices & litigation", blurb: "Replies to notices from FBR, SRB, PRA, SECP, EOBI and the Board of Revenue, plus audit support, assessment proceedings, appeals and petitions.", icon: "shield" },
-  { key: "D", slug: "other", name: "Advice & consultation", blurb: "A paid 30-minute consultation, a tax health check or a written tax opinion from Abdullah (LLB, LLM).", icon: "chat" },
-  { key: "E", slug: "stamp-duty", name: "Stamp duty", blurb: "E-stamp challans for Sindh and Punjab, duty assessment and advice, document review, notice replies and adjudication, refund or appeal.", icon: "stamp" }
+  { key: "D", slug: "advice", name: "Advice & consultation", blurb: "A paid 30-minute consultation, a tax health check or a written tax opinion from Abdullah (LLB, LLM).", icon: "chat" },
+  { key: "E", slug: "stamp-duty", name: "Stamp duty", blurb: "E-stamp challans for Sindh and Punjab, duty assessment and advice, document review, notice replies and adjudication, refund or appeal.", icon: "stamp" },
+  { key: "F", slug: "other-services", name: "Other services", blurb: "Need something we have not listed? Tell us what it is and we quote it at our published rate card before any work starts.", icon: "chat" }
 ];
 
 // Published add-ons. Each service lists which add-ons it accepts.
@@ -932,6 +933,61 @@ TS.services = [
 ];
 
 
+/* "Other" in every category (A to E), plus a separate F. Other services.
+ * For work that fits no listed service: priced at the public rate card, with the
+ * hours confirmed in writing before any work starts (rule 4.3.9, custom scope). */
+function otherService(id, part, name, summary, topics, examples) {
+  return {
+    id, part, name, summary,
+    basis: "Rate card: consultant time, per hour, confirmed in writing first",
+    model: "unit", time: "Agreed in the written scope before work starts",
+    units: [
+      { key: "hour", name: "Consultant time", fee: RATE("consultant"), criteria: "Per hour (rate card). We tell you the expected hours, and any hearings or visits, in writing before starting." }
+    ],
+    questions: [
+      { id: "topic", label: "Which is closest to what you need?", help: "Describe it in the Notes box when you order.", options: topics.map((t) => ({ label: t, unit: "hour" })) },
+      { id: "qty", label: "Hours", help: "Start with 1. We confirm the hours in a written scope before any work starts.", type: "number", min: 1, max: 20 }
+    ],
+    govFees: ["Any government fee, tax, duty or challan, at actual cost"],
+    included: ["Review of your request and documents", "Written scope with hours and price for your approval", "The work agreed in the scope"],
+    excluded: ["Anything outside the agreed scope", "Government fees and taxes (shown separately)"],
+    process: [
+      ["Tell us what you need", "Pick the closest option and describe it in the Notes box."],
+      ["Send your documents", "Send what you have on WhatsApp."],
+      ["Written scope", "We confirm the work, hours and price for your approval."],
+      ["We do the work", "Work starts only after you approve the scope."]
+    ],
+    faqs: [["What kind of work does this cover?", examples + " If you are unsure, order this service and describe your need; we tell you if a listed service fits better."]],
+    addons: ["urgent"]
+  };
+}
+TS.services.push(
+  otherService("other-registration", "A", "Other registration (not listed)",
+    "Any registration, enrolment or update not listed above, such as changes to an existing registration, cancellation or a registration with another authority.",
+    ["Change or update to an existing registration", "Cancellation or de-registration", "Registration with another authority", "Something else"],
+    "Registrations, changes, cancellations and enrolments that are not listed as their own service."),
+  otherService("other-return", "B", "Other return or filing (not listed)",
+    "Any return, statement or filing not listed above, such as a revised return, withholding statements or an annual filing with another authority.",
+    ["Revised or corrected return", "Withholding tax statement", "Annual filing with SECP or another authority", "Something else"],
+    "Returns, statements and periodic filings that are not listed as their own service."),
+  otherService("other-notice", "C", "Other notice or litigation matter (not listed)",
+    "Any notice, proceeding or dispute not listed above, before a tax, revenue or regulatory authority.",
+    ["Notice from another authority", "Recovery or attachment proceedings", "Refund claim or follow-up", "Something else"],
+    "Notices, proceedings and disputes that are not listed as their own service. Court matters are custom scope and quoted first."),
+  otherService("other-advice", "D", "Other advice (not listed)",
+    "Advice or planning on a tax or compliance question not covered by a consultation, health check or written opinion.",
+    ["Tax planning for a business or transaction", "Compliance review for a new business", "Advice on a contract or agreement", "Something else"],
+    "Advice and planning that is not covered by a listed advice service."),
+  otherService("other-stamp-duty", "E", "Other stamp duty matter (not listed)",
+    "Any stamp duty, e-stamping or registration matter not listed above, in Sindh or Punjab.",
+    ["Correction or cancellation of an e-stamp", "Registration of a document at the sub-registrar", "Duty on an unusual document", "Something else"],
+    "Stamp duty, e-stamping and document registration matters that are not listed as their own service."),
+  otherService("other-service", "F", "Any other service",
+    "Need a tax, regulatory or compliance service we have not listed? Tell us what it is and we quote it at our published rate card first.",
+    ["Corporate or SECP compliance", "Property or land records", "Customs, import or export", "Excise, vehicle or professional tax", "Something else"],
+    "Any tax, regulatory or compliance work that does not fit a listed service, from SECP compliance to property records.")
+);
+
 // Services that reuse another service's published units (no price retyped).
 TS.services.forEach((s) => {
   if (!s.unitsFrom) return;
@@ -961,7 +1017,8 @@ TS.documents = {
   challan: ["Draft or signed document", "Names and CNICs of the parties", "Property details and value or consideration", "District or sub-registrar office", "Any earlier duty paid"],
   stampNotice: ["Copy of the notice", "The document concerned", "Proof of duty paid", "Valuation papers if any", "The response deadline"],
   consult: ["A short note about your question or business", "Relevant returns and records", "Preferred time"],
-  opinion: ["A written description of the question", "All relevant facts and documents", "Any notice or correspondence"]
+  opinion: ["A written description of the question", "All relevant facts and documents", "Any notice or correspondence"],
+  other: ["A short description of what you need", "CNIC and NTN (if any)", "Any notice, order, registration or document related to the request", "The deadline, if there is one"]
 };
 const DOCS_FOR = {
   "individual-ntn": "ntn", "sole-proprietorship-registration": "sole", "aop-registration": "aop",
@@ -973,7 +1030,8 @@ const DOCS_FOR = {
   "notice-reply": "notice", "audits-appeals": "notice", "assessment-proceedings": "notice", "tax-petitions": "notice",
   "consultation": "consult", "tax-health-check": "consult", "written-tax-opinion": "opinion",
   "stamp-duty-challan-sindh": "challan", "stamp-duty-challan-punjab": "challan", "stamp-duty-assessment": "challan", "stamp-duty-document-review": "challan",
-  "stamp-duty-notice-reply": "stampNotice", "stamp-duty-adjudication": "stampNotice"
+  "stamp-duty-notice-reply": "stampNotice", "stamp-duty-adjudication": "stampNotice",
+  "other-registration": "other", "other-return": "other", "other-notice": "other", "other-advice": "other", "other-stamp-duty": "other", "other-service": "other"
 };
 const DOCS_EXTRA = {
   "smc-incorporation": ["Single-member company: the nominee's details"],

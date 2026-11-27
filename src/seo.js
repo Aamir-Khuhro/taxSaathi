@@ -206,6 +206,42 @@ module.exports.services = {
     title: "Stamp Duty Adjudication, Refund or Appeal",
     desc: "Applications for adjudication of stamp duty, refunds and appeals in Sindh and Punjab, priced by stage at our rate card. See your price.",
     lead: "Stamp duty adjudication, refund and appeal work in Sindh and Punjab, priced one stage at a time at our published rate card."
+  },
+  "other-registration": {
+    slug: "other-registration", short: "an unlisted registration", kw: "tax registration help",
+    title: "Other Registrations, Changes and Cancellations",
+    desc: "A registration, change or cancellation that is not listed? Tell us what you need; we quote it at our rate card first. See your price.",
+    lead: "Tax registration help for anything not listed as its own service: changes to an existing registration, cancellations, or enrolment with another authority, quoted at our rate card first."
+  },
+  "other-return": {
+    slug: "other-return-or-filing", short: "an unlisted return or filing", kw: "tax filing help",
+    title: "Other Returns, Statements and Filings",
+    desc: "A return, statement or filing that is not listed? Tell us what you need; we quote it at our rate card before work starts. See your price.",
+    lead: "Tax filing help for returns, statements and periodic filings that are not listed as their own service, quoted at our published rate card before any work starts."
+  },
+  "other-notice": {
+    slug: "other-notice-or-litigation", short: "an unlisted notice or dispute", kw: "tax dispute help",
+    title: "Other Notices, Proceedings and Disputes",
+    desc: "A notice, proceeding or dispute that is not listed? Tell us what it is; we quote it at our rate card before work starts. See your price.",
+    lead: "Tax dispute help for notices, proceedings and disputes that are not listed as their own service, before any tax, revenue or regulatory authority."
+  },
+  "other-advice": {
+    slug: "other-tax-advice", short: "other tax advice", kw: "tax advice Pakistan",
+    title: "Other Tax Advice and Planning",
+    desc: "Tax advice or planning not covered by a consultation, health check or opinion. Scope and hours agreed first at our rate card. See your price.",
+    lead: "Tax advice in Pakistan for questions not covered by a consultation, health check or written opinion: planning, compliance reviews and advice on agreements."
+  },
+  "other-stamp-duty": {
+    slug: "other-stamp-duty-matter", short: "an unlisted stamp duty matter", kw: "stamp duty help",
+    title: "Other Stamp Duty and E-Stamp Matters",
+    desc: "A stamp duty, e-stamp or document registration matter that is not listed? We quote it at our rate card before work starts. See your price.",
+    lead: "Stamp duty help for e-stamping, correction or cancellation of e-stamps, document registration and unusual documents in Sindh and Punjab."
+  },
+  "other-service": {
+    slug: "other-services", short: "a service not listed", kw: "tax and compliance services",
+    title: "Other Tax and Compliance Services",
+    desc: "Need a tax, regulatory or compliance service we have not listed? Tell us what it is; we quote it at our rate card first. See your price.",
+    lead: "Tax and compliance services beyond our list: tell us what you need, from SECP compliance to property records, and we quote it at our published rate card first."
   }
 };
 
@@ -219,6 +255,8 @@ module.exports.pages = {
     desc: "Every TaxSaathi fee in one list: NTN registration fee, return filing fee, notices, add-ons and the rate card. See the full price list." },
   howItWorks: { title: "How It Works: Quote, Order on WhatsApp, Done",
     desc: "Answer a few questions, send your quote on WhatsApp, share documents and we do the work. See how your price is worked out." },
+  stampCalc: { title: "Sindh Stamp Duty Calculator",
+    desc: "Free Sindh stamp duty calculator based on the First Schedule to the Stamp Act 1899. Pick your document, enter the value, see the duty." },
   tools: { title: "Free Tax Deadline Calendar and Document Lists",
     desc: "Free monthly and annual tax deadline calendar for FBR, SRB, PRA and EOBI, plus printable document lists for every service. Use them free." },
   knowledge: { title: "Tax Guides for Pakistan: Knowledge Centre",

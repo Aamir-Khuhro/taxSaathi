@@ -42,3 +42,6 @@ exports.testimonialsHTML = (S, list, esc) => {
   return `<section class="section section--white"><div class="wrap"><div class="sec-head"><div class="num"><b>—</b>Clients</div><div><h2>What clients say</h2></div></div>
   <div class="grid grid-3">${list.map((t) => `<figure class="card"><blockquote>${esc(t.quote)}</blockquote><figcaption>${esc(t.name)}</figcaption></figure>`).join("")}</div></div></section>`;
 };
+
+// Stamp duty calculator disclaimer (owner's wording, Final Changes).
+exports.STAMP_DISCLAIMER = "This calculator has been created based on the First Schedule to the Stamp Act 1899. The actual duty may differ due to amendments or our misinterpretation. The calculator is for approximation only.";

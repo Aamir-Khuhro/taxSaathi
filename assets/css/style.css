@@ -141,7 +141,7 @@ p { margin: 0 0 1em; }
 .mobile-nav .mn-actions .btn { padding: 14px 20px; font-size: 1rem; }
 .mobile-nav .mn-actions .btn::after { color: inherit; }
 .mobile-nav .mn-actions .btn--primary { border-color: var(--gold); }
-@media (min-width: 1180px) {
+@media (min-width: 1280px) {
   .nav { display: flex; }
   .menu-btn, .mobile-nav, .mobile-nav.open { display: none; }
   .header-actions .login { display: inline-flex; }
@@ -531,7 +531,7 @@ select { appearance: none; padding-right: 44px; background: var(--white) url("da
 .btn--wa svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .header-actions .btn--wa { display: none; }
 @media (min-width: 560px) { .header-actions .btn--wa { display: inline-flex; } }
-@media (min-width: 1180px) and (max-width: 1339px) { .header-actions .btn--wa span { display: none; } .header-actions .btn--wa { padding: 9px 12px; } }
+@media (min-width: 1280px) and (max-width: 1479px) { .header-actions .btn--wa span { display: none; } .header-actions .btn--wa { padding: 9px 12px; } .nav a { padding: 0 9px; } }
 .socials--light { border-color: var(--rule); }
 .socials--light a { border-left-color: var(--rule); }
 .socials--light svg { fill: var(--navy); }

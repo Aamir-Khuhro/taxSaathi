@@ -51,7 +51,7 @@ module.exports = {
 
   // Switches
   SHOW_TESTIMONIALS: false,     // CR-22: component kept, switched off
-  SHOW_STAMP_CALCULATOR: false, // CR-120: off until the owner supplies the SITC document
+  SHOW_STAMP_CALCULATOR: true,  // own page and main-menu tab: /stamp-duty-calculator/
 
   // Hosting: "cloudflare" or "netlify". Netlify also gets the www → main-address
   // rule and old service.html?s= redirects inside _redirects.
